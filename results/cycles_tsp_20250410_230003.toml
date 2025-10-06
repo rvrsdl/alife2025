@@ -1,0 +1,62 @@
+# Doing MOO
+# Otherswise same settings as 20250410_112133 which I am using for MOO results
+[general]
+verbose = 1
+results_fn = "simple_cycle_tsp_<TIME>"
+
+[search]
+type = "NSGA2"
+features.num_cycles = 'maximise'
+features.mean_cycle_length = 'maximise'
+features.max_tsp_mae = 'maximise'
+tsp_compare = "MAE"
+
+
+# Individuals which don't meet these conditions will be given 0 fitness.
+# They will also not be recorded in the output (but the number skipped
+# will be included)
+# Good for short-circuiting the fitness function for no-hopers.
+[conditions.cycles]
+num.min = 2
+# TODO: put in num.max !!! TO speed things up.
+#len.min = 1
+#groups.weak.min = 1
+#groups.strong.min = 1 # must be lower than weak
+[conditions.graphs]
+# match conditions used in Alife 2024 Motifs paper.
+size.min = 100
+size.max = 300
+density.min = 0.002
+density.max = 0.04
+# New adding max number of graphs to analyse by individual.
+# Prioritise by size (within the condition limits above)
+check_tsps = 2
+
+[ga] # This section only required if doing genetic aglorithm
+num_generations = 250
+pop_size = 100
+tournament_size = 2
+tournament_replace = false
+cross_rate = 0.5
+mut_rate = 0.05
+cross_how = "cols"
+
+[seed_graph]
+nstates = 3
+A = [[0]]
+S = [[0, 0, 1]]
+
+[model]
+type = "ModelNew"
+params = {"action_hidden_layers" = [], "state_hidden_layers" = [], "splits_hidden_layers" = []}
+
+[run_params]
+max_nodes = 300
+max_steps = 64
+max_items = 256
+verbose = false
+component_recursive = true
+
+[motif_significance]
+n_shuffles = 500
+p = [1.0,1.0,0.5]
