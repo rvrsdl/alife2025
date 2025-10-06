@@ -8,9 +8,6 @@ ALife 2025, Kyoto, Japan, October 2025, MIT Press 2025 (in press).**
 
 This work was also shown as a poster presentation at the ALife 2025 conference (see attached PDF)
 
-## Contents
-`src/dgca`
-
 ## Installation
 - I used the package manager `pixi` (https://pixi.sh/). If you also use this then after cloning the repo you should just be able to do `pixi install`.
 - Other package managers should also be able to cope with the `pyproject.toml` file.
